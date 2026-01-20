@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Социально-экономическая жизнь в эпоху Саманидов</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:22px; margin:0; line-height:1.25; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+
+    p{ font-size:18px; color:var(--text); line-height:1.6; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение фразы (hover/тап подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(420px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Мини-таймлайн / шпаргалка ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 140px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    /* ===== Практикум (выбор вариантов) ===== */
+    .check{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.28);
+    }
+    .prac-item{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.22);
+    }
+    .prac-q{ color:#fff; margin-bottom:10px; }
+    .prac-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .prac-select{
+      flex:1;
+      min-width:240px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(10,18,30,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .prac-select:focus{
+      border-color: rgba(212,175,55,.45);
+      box-shadow:0 0 0 4px rgba(212,175,55,.12);
+    }
+    .prac-badge{
+      min-width:52px;
+      text-align:center;
+      font-size:12px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .prac-ok .prac-badge{
+      border-color: rgba(46, 213, 115, .45);
+      background: rgba(46, 213, 115, .12);
+    }
+    .prac-bad .prac-badge{
+      border-color: rgba(255, 71, 87, .45);
+      background: rgba(255, 71, 87, .12);
+    }
+    .prac-actions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .prac-btn{
+      border:1px solid rgba(212,175,55,.35);
+      background:rgba(212,175,55,.10);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .prac-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .prac-btn.ghost{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.12);
+      color:rgba(234,240,248,.92);
+    }
+
+    .qa{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.22);
+    }
+    .qa h3{ margin:0 0 10px 0; font-size:18px; color:#fff; }
+    .qa .qrow{ margin:10px 0; }
+    .qa .qtitle{ font-weight:800; color:#fff; margin-bottom:6px; }
+    .qa .qhint{ font-size:12px; color:rgba(183,195,214,.9); }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 120px 14px 1fr; }
+      .prac-select{ width:100%; min-width:unset; }
+      .prac-badge{ width:100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>3.4. Социально-экономическая жизнь в эпоху Саманидов</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Сельское хозяйство и налоги</h2>
+      <p>
+        В эпоху Саманидов земледелие было высоко развито в долинах Ферганы, Кашкадарьи и Зарафшана,
+        в Чаче, Хорезме и Хорасане. Выращивали пшеницу, ячмень, рис, просо, лён, кунжут, хлопок,
+        коноплю, горох, маш, чечевицу, люцерну и другие культуры.
+      </p>
+      <p>
+        Хорошая обработка земли давала высокий урожай. Развивались садоводство, виноградарство и бахчеводство:
+        выращивали десятки сортов винограда, яблок, персиков, абрикосов, груш, инжира, айвы, вишни,
+        сливы, граната, миндаля и грецких орехов. Из овощей были распространены тыква, баклажаны,
+        морковь и лук; особенно славились бухарские дыни.
+      </p>
+      <p>
+        Земельный налог —
+        <span class="mark" data-title="Харадж"
+              data-desc="Земельный налог, который поступал в казну и составлял важную часть доходов государства.">
+          харадж
+        </span>
+        — давал значительную часть бюджета, поэтому саманиды уделяли большое внимание развитию земледелия.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Земледелие и сады в эпоху Саманидов" title="Земледелие и сады в эпоху Саманидов">
+        <div class="caption">земледелие в x веке</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Города, ремёсла и промыслы</h2>
+      <p>
+        В этот период менялся облик городов: строились мечети, медресе, мавзолеи, мастерские и караван-сараи.
+        Города превращались в крупные центры ремесла и торговли.
+      </p>
+      <p>
+        Самарканд славился высококачественной бумагой. Шаш был известен кожевенными изделиями и обувью,
+        а Илак — рудниками (серебро и свинец) и монетными дворами. В Хорезме развивалось судостроение:
+        лодки и корабли перевозили грузы по реке до Арала.
+      </p>
+      <p>
+        Известность получали и селения: ткань «занданачи» из Занданы близ Бухары и ткань «вадори»,
+        которую производили ткачи селения Вадор под Самаркандом.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Город и ремесло" title="Город и ремесло">
+        <div class="caption">города и ремёсла </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Фергана и города Мавераннахра</h2>
+      <p>
+        Фергана была одним из важнейших регионов Мавераннахра: здесь было много городов.
+        Столицей в то время считался Аксикент. В источниках говорится, что округа города простиралась
+        на несколько
+        <span class="mark" data-title="Фарсах (фарсанг)"
+              data-desc="Единица расстояния (примерно около 6 км), но в разных регионах величина могла отличаться.">
+          фарсахов (фарсангов)
+        </span>,
+        а вокруг Аксикента тянулись сады и рощи.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Ферганская долина" title="Ферганская долина">
+        <div class="caption">Ферганская долина и города </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Торговля и деньги</h2>
+      <p>
+        Во внешней торговле широко применялись чеки
+        <span class="mark" data-title="Саррофлик"
+              data-desc="Чек/расписка, которую выдавал меняла (сарроф): торговец сдавал деньги и получал документ, а в другом городе обменивал его на монеты.">
+          саррофлик
+        </span>.
+        Это позволяло торговцам не возить с собой крупные суммы: деньги сдавали менялам-саррофам и получали чек.
+      </p>
+      <p>
+        На внутреннем рынке использовали мелкие медные монеты —
+        <span class="mark" data-title="Фельс"
+              data-desc="Мелкая медная монета, применялась во внутренней торговле.">
+          фельсы
+        </span>,
+        а во внешней торговле — серебряные монеты —
+        <span class="mark" data-title="Дирхем"
+              data-desc="Серебряная монета, широко применялась в международной торговле.">
+          дирхемы
+        </span>.
+        Дирхемы чеканили на монетных дворах Мерва, Самарканда, Бухары и Шаша.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Монеты и торговля" title="Монеты и торговля">
+        <div class="caption">монеты и торговля</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Строительство и архитектура</h2>
+      <p>
+        В эпоху Саманидов важным строительным материалом для административных и общественных зданий стал
+        жжёный кирпич. В жилых домах были распространены каркасные конструкции.
+        В отделке применяли разные виды ганча и штукатурки, позже — керамическую плитку и майолику.
+      </p>
+      <p>
+        Среди памятников выделяются крепости Кырк-кыз возле Термеза и Кават-кала в Хорезме,
+        а также мавзолей Саманидов в Бухаре (считается, что построен при Исмаиле Самани).
+      </p>
+      <p>
+        Термины:
+        <span class="mark" data-title="Медресе"
+              data-desc="Мусульманское среднее и высшее учебное заведение («место учения»).">
+          медресе
+        </span>,
+        <span class="mark" data-title="Визирь"
+              data-desc="Высокий чиновник; управляющий диваном (администрацией).">
+          визирь
+        </span>,
+        <span class="mark" data-title="Улемы"
+              data-desc="Учёные-теологи, авторитетные знатоки религиозных наук.">
+          улемы
+        </span>,
+        <span class="mark" data-title="Хонака"
+              data-desc="Обитель для странников при мечети; место религиозной жизни и приёма путников.">
+          хонака
+        </span>.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Архитектура Саманидов" title="Архитектура Саманидов">
+        <div class="caption">архитектура эпохи Саманидов</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Торговые пути и обмен товарами</h2>
+      <p>
+        По северному отрезку Великого шёлкового пути в Южную Сибирь и Монголию отправляли хлопчатобумажные ткани,
+        одежду, конскую упряжь, оружие, посуду, ювелирные изделия, лекарства, сухофрукты, масло и другие товары.
+        Из Сибири ввозили дорогие меха, скот и продукцию животноводства.
+      </p>
+      <p>
+        В торговле с Китаем важными товарами были чай, шёлковые ткани, соль и лошади.
+        Чай (на китайском «ча») стал популярным напитком повседневного употребления.
+      </p>
+      <p>
+        В Хазарский Итиль и в Булгар экспортировали рис, сухофрукты, сладости, солёную рыбу, хлопок, шёлковые ткани,
+        сукно, парчу и ковры; а ввозили дорогие меха, свечи и остроконечные шапки.
+      </p>
+    </section>
+
+    <section>
+      <h2>Духовная жизнь и образование</h2>
+      <p>
+        В духовном развитии Мавераннахра большую роль сыграли учёные-теологи. Бухара превратилась в один из центров
+        ислама на Востоке. Строились соборные мечети, ханака, намазгох; появилось первое духовное учебное заведение
+        Турана — медресе в Бухаре, а затем строились и другие медресе.
+      </p>
+      <p>
+        Духовной жизнью руководили наставники-устоды (позже — «шейх-уль-ислам»), а также хатибы — проповедники в мечети.
+        Саманиды выделяли средства и лучшие места в городах для строительства религиозных и образовательных зданий.
+      </p>
+    </section>
+
+    <section>
+      <h2>Шпаргалка по теме</h2>
+      <div class="mini-timeline" aria-label="Ключевые направления развития в эпоху Саманидов">
+        <div class="tl-row">
+          <div class="tl-year">Земледелие</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Высокий урожай:</strong> зерновые, хлопок, кунжут; сады и бахчи (виноград, дыни).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Налоги</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Харадж:</strong> земельный налог — важная часть бюджета государства.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Ремёсла</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Города-центры промыслов:</strong> бумага (Самарканд), кожа/обувь (Шаш), рудники (Илак), судостроение (Хорезм).</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Торговля</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Чеки саррофлик:</strong> безопасные расчёты; фельсы — внутри, дирхемы — во внешней торговле.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">Строительство</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Материалы:</strong> жжёный кирпич, ганч, керамика; памятники — мавзолей Саманидов, крепости.</div>
+        </div>
+        <div class="tl-note">Золотые выделения — термины и определения (наведи/тапни).</div>
+      </div>
+    </section>
+
+    <!-- ===== Практикум: выбор из вариантов ===== -->
+    <section>
+      <h2>Проверьте себя</h2>
+
+      <div class="check" id="practice">
+        <p style="margin:0; color:rgba(234,240,248,.92)">
+          Выберите правильные ответы и нажмите «Проверить».
+        </p>
+
+        <div class="prac-grid" style="margin-top:12px; display:grid; gap:10px;">
+
+          <div class="prac-item" data-id="q1">
+            <div class="prac-q"><b>1) Как назывался земельный налог, дававший важную часть доходов казны?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q1">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: слово встречается в тексте рядом с «земельный налог».</div>
+          </div>
+
+          <div class="prac-item" data-id="q2">
+            <div class="prac-q"><b>2) Что использовали торговцы, чтобы не возить большие суммы денег?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q2">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: документ, выдаваемый менялой.</div>
+          </div>
+
+          <div class="prac-item" data-id="q3">
+            <div class="prac-q"><b>3) Какая монета чаще использовалась во внутренней торговле?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q3">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: медная монета.</div>
+          </div>
+
+          <div class="prac-item" data-id="q4">
+            <div class="prac-q"><b>4) Какая монета применялась в международной торговле?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q4">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: серебряная монета.</div>
+          </div>
+
+          <div class="prac-item" data-id="q5">
+            <div class="prac-q"><b>5) Какой город славился высококачественной бумагой?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q5">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: один из крупнейших городов региона.</div>
+          </div>
+
+          <div class="prac-item" data-id="q6">
+            <div class="prac-q"><b>6) Где в эпоху Саманидов развивалось судостроение?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q6">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: регион у Арала и больших рек.</div>
+          </div>
+
+          <div class="prac-item" data-id="q7">
+            <div class="prac-q"><b>7) Какой основной строительный материал стали широко использовать для общественных зданий?</b></div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="q7">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="qhint">Подсказка: «обожжённый…»</div>
+          </div>
+
+        </div>
+
+        <div class="prac-actions">
+          <button class="prac-btn" id="btnCheck" type="button">✅ Проверить</button>
+          <button class="prac-btn ghost" id="btnShow" type="button">👀 Показать правильные</button>
+          <button class="prac-btn ghost" id="btnReset" type="button">♻️ Сбросить</button>
+          <span class="prac-score" id="pracScore" style="margin-left:auto; color:rgba(234,240,248,.9);"></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover для выделенных фраз -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Дополнительная информация</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Социально-экономическая жизнь в эпоху Саманидов
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== POPUP подсказок для .mark ===== */
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 140) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Дополнительная информация";
+        tpDesc.textContent  = el.getAttribute('data-desc') || "Добавь data-desc у выделения (что/кто это и что сделал).";
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+
+    /* ===== Практикум: ВЫБОР ИЗ ВАРИАНТОВ ===== */
+    (function(){
+      const LS_KEY = "practice:samanids:soc-econ:v1";
+
+      const CORRECT = {
+        q1: "kharaj",
+        q2: "sarrofflik",
+        q3: "fels",
+        q4: "dirham",
+        q5: "samarkand_paper",
+        q6: "khorezm_ship",
+        q7: "fired_brick"
+      };
+
+      const OPTIONS = {
+        q1: [
+          { id:"kharaj", text:"Харадж" },
+          { id:"ushr", text:"Ушр" },
+          { id:"zakat", text:"Закят" },
+          { id:"jizya", text:"Джизья" }
+        ],
+        q2: [
+          { id:"sarrofflik", text:"Чеки саррофлик" },
+          { id:"seal", text:"Печати правителя" },
+          { id:"caravan_mark", text:"Караванные метки" },
+          { id:"tax_token", text:"Налоговые жетоны" }
+        ],
+        q3: [
+          { id:"fels", text:"Фельс (медная монета)" },
+          { id:"dinar", text:"Динар" },
+          { id:"dirham2", text:"Дирхем" },
+          { id:"talent", text:"Талант" }
+        ],
+        q4: [
+          { id:"dirham", text:"Дирхем (серебряная монета)" },
+          { id:"fels2", text:"Фельс" },
+          { id:"barter", text:"Бартер без монет" },
+          { id:"grain", text:"Зерно как валюта" }
+        ],
+        q5: [
+          { id:"samarkand_paper", text:"Самарканд" },
+          { id:"bukhara_paper", text:"Бухара" },
+          { id:"shash_paper", text:"Шаш" },
+          { id:"merv_paper", text:"Мерв" }
+        ],
+        q6: [
+          { id:"khorezm_ship", text:"В Хорезме (и Термезе) развивалось судостроение" },
+          { id:"ferghana_ship", text:"В Фергане" },
+          { id:"chach_ship", text:"В Чаче" },
+          { id:"kashka_ship", text:"В Кашкадарье" }
+        ],
+        q7: [
+          { id:"fired_brick", text:"Жжёный кирпич" },
+          { id:"wood_only", text:"Только дерево" },
+          { id:"stone_only", text:"Только камень" },
+          { id:"ice_brick", text:"Лёд и сырой кирпич" }
+        ]
+      };
+
+      const wrap = document.getElementById("practice");
+      if (!wrap) return;
+
+      const selects = Array.from(wrap.querySelectorAll(".prac-select"));
+      const scoreEl = document.getElementById("pracScore");
+      const btnCheck = document.getElementById("btnCheck");
+      const btnShow  = document.getElementById("btnShow");
+      const btnReset = document.getElementById("btnReset");
+
+      function shuffle(arr){
+        const a = arr.slice();
+        for (let i=a.length-1; i>0; i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildOptions(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          const list = shuffle(OPTIONS[key] || []);
+          sel.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
+          list.forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt.id;
+            o.textContent = opt.text;
+            sel.appendChild(o);
+          });
+        });
+      }
+
+      function setState(itemEl, state, badgeText){
+        itemEl.classList.remove("prac-ok","prac-bad");
+        if (state === "ok") itemEl.classList.add("prac-ok");
+        if (state === "bad") itemEl.classList.add("prac-bad");
+        const badge = itemEl.querySelector(".prac-badge");
+        if (badge) badge.textContent = badgeText || "";
+      }
+
+      function load(){
+        try{
+          const raw = localStorage.getItem(LS_KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          selects.forEach(sel => {
+            const key = sel.dataset.key;
+            if (data[key]) sel.value = data[key];
+          });
+        }catch(e){}
+      }
+
+      function save(){
+        const data = {};
+        selects.forEach(sel => data[sel.dataset.key] = sel.value || "");
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+      }
+
+      function checkAll(){
+        let okCount = 0;
+        selects.forEach(sel => {
+          const item = sel.closest(".prac-item");
+          const key = sel.dataset.key;
+          const val = sel.value;
+
+          if (!val){
+            setState(item, "bad", "❗ выбери");
+            return;
+          }
+          if (val === CORRECT[key]){
+            okCount++;
+            setState(item, "ok", "✅ верно");
+          } else {
+            setState(item, "bad", "❌ нет");
+          }
+        });
+        scoreEl.textContent = `Результат: ${okCount} / ${selects.length}`;
+        save();
+      }
+
+      function showCorrect(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          sel.value = CORRECT[key];
+        });
+        checkAll();
+      }
+
+      function resetAll(){
+        selects.forEach(sel => sel.value = "");
+        wrap.querySelectorAll(".prac-item").forEach(item => setState(item, "", ""));
+        scoreEl.textContent = "";
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        buildOptions();
+      }
+
+      btnCheck.addEventListener("click", checkAll);
+      btnShow.addEventListener("click", showCorrect);
+      btnReset.addEventListener("click", resetAll);
+      selects.forEach(sel => sel.addEventListener("change", () => save()));
+
+      buildOptions();
+      load();
+    })();
+  </script>
+</body>
+</html>
